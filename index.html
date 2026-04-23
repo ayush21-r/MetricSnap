@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passport Photo Sheet Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Print-ready layout</p>
+        <h1>Passport Photo Sheet Generator</h1>
+        <p class="hero-copy">
+          Upload one photo and instantly create a clean printable sheet of
+          India passport-size photos in 3.5cm × 4.5cm format.
+        </p>
+      </div>
+      <div class="action-group desktop-actions">
+        <button class="print-button secondary-button" id="downloadPngButton" type="button">
+          Download PNG
+        </button>
+        <button class="print-button secondary-button" id="downloadPdfButton" type="button">
+          Download PDF
+        </button>
+        <button class="print-button" id="printButton" type="button">
+          Print Sheet
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel glass-card controls-panel">
+        <h2>Controls</h2>
+
+        <div class="control-group">
+          <label for="imageInput">Upload photo</label>
+          <input id="imageInput" type="file" accept="image/*" />
+        </div>
+
+        <div class="control-grid">
+          <div class="control-group">
+            <label for="pageSize">Page size</label>
+            <select id="pageSize">
+              <option value="a4">A4</option>
+              <option value="letter">Letter</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="spacingRange">Spacing</label>
+            <input id="spacingRange" type="range" min="2" max="10" step="1" value="4" />
+            <span class="hint-text"><span id="spacingValue">4</span> mm between photos</span>
+          </div>
+        </div>
+
+        <div class="control-group switch-row">
+          <label for="borderToggle">Photo border</label>
+          <label class="switch">
+            <input id="borderToggle" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-group switch-row">
+          <label for="guidesToggle">Show Cutting Guides</label>
+          <label class="switch">
+            <input id="guidesToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <span class="stat-label">Photo size</span>
+            <strong>3.5cm × 4.5cm</strong>
+            <span class="stat-note">Approx. 413px × 531px</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Photos on page</span>
+            <strong id="photoCount">0</strong>
+            <span class="stat-note" id="gridInfo">Upload a photo to generate the sheet</span>
+          </div>
+        </div>
+
+        <div class="action-group mobile-actions">
+          <button class="print-button secondary-button mobile-print" id="mobileDownloadPngButton" type="button">
+            Download PNG
+          </button>
+          <button class="print-button secondary-button mobile-print" id="mobileDownloadPdfButton" type="button">
+            Download PDF
+          </button>
+          <button class="print-button mobile-print" id="mobilePrintButton" type="button">
+            Print Sheet
+          </button>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="glass-card preview-card">
+          <div class="section-head">
+            <h2>Live Preview</h2>
+            <span class="badge">Auto-cropped</span>
+          </div>
+
+          <div class="preview-frame" id="previewFrame">
+            <img id="previewImage" alt="Passport photo preview" hidden />
+            <div class="preview-placeholder" id="previewPlaceholder">
+              <p>Your uploaded photo will appear here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card tips-card">
+          <h2>Print Notes</h2>
+          <p>
+            The sheet preview uses real millimeter dimensions so what you see
+            closely matches what prints.
+          </p>
+          <p>
+            For best results, print at 100% scale and disable browser header or
+            footer options if shown.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <section class="sheet-area">
+      <div class="sheet-wrap">
+        <div class="sheet glass-card" id="sheet">
+          <div class="sheet-grid" id="sheetGrid"></div>
+          <div class="sheet-empty" id="sheetEmpty">
+            <p>Upload a photo to generate your passport photo sheet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
